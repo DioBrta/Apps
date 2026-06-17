@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>AI Creative Problem Solving Tool</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:40px;
+            background:#f5f5f5;
+        }
+
+        .container{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,.1);
+        }
+
+        h1{
+            text-align:center;
+            color:#2c3e50;
+        }
+
+        input, select, textarea{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            margin-bottom:15px;
+        }
+
+        button{
+            background:#3498db;
+            color:white;
+            border:none;
+            padding:12px 20px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#2980b9;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        table, th, td{
+            border:1px solid #ddd;
+        }
+
+        th, td{
+            padding:10px;
+        }
+
+        th{
+            background:#3498db;
+            color:white;
+        }
+
+        .result{
+            margin-top:30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AI-Based Creative Problem Solving Tool</h1>
+
+    <form action="/analyze" method="post">
+
+        <label>Problem Statement</label>
+        <textarea name="problem" rows="4"
+            placeholder="How can students learn Java more effectively?"></textarea>
+
+        <label>Problem Area</label>
+        <select name="area">
+            <option>Education</option>
+            <option>Business</option>
+            <option>Technology</option>
+            <option>Healthcare</option>
+        </select>
+
+        <label>Target Users</label>
+        <input type="text" name="targetUsers">
+
+        <label>Constraints</label>
+        <input type="text" name="constraints">
+
+        <label>Number of Ideas</label>
+        <input type="number" name="numIdeas" value="5">
+
+        <button type="submit">
+            Analyze Problem
+        </button>
+
+    </form>
+
+    <div class="result" th:if="${analysis != null}">
+
+        <h2>Problem Reframing</h2>
+        <p th:text="${analysis.reframedProblem}"></p>
+
+        <h2>Reverse Thinking Question</h2>
+        <p th:text="${analysis.reverseQuestion}"></p>
+
+        <h2>Root Causes</h2>
+        <ul>
+            <li th:each="cause : ${analysis.rootCauses}"
+                th:text="${cause}">
+            </li>
+        </ul>
+
+        <h2>Solution Ranking</h2>
+
+        <table>
+            <tr>
+                <th>Rank</th>
+                <th>Idea</th>
+                <th>Score</th>
+            </tr>
+
+            <tr th:each="idea : ${ideas}">
+                <td th:text="${idea.rank}"></td>
+                <td th:text="${idea.name}"></td>
+                <td th:text="${idea.score}"></td>
+            </tr>
+        </table>
+
+        <h2>Best Solution</h2>
+        <p th:text="${bestSolution}"></p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
